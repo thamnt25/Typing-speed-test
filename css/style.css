@@ -1,0 +1,396 @@
+:root {
+    --Blue-600: #177DFF;
+    --Blue-400: #4CA6FF;
+    --Red-500: #D64D5B;
+    --Green-500: #4DD67B;
+    --Yellow-400: #F4DC73;
+    --Neutral-900: #121212;
+    --Neutral-800: #262626;
+    --Neutral-500: #717178;
+    --Neutral-400: #949497;
+    --Neutral-0: #FFFFFF;
+    --Lable-Font: 16px;
+    --Weight-400: 400;
+    --Weight-600: 600;
+    --Weight-700: 700;
+    --radius-8: 8px;
+    --radius-12: 12px;
+}
+
+body {
+    background-color: var(--Neutral-900);
+}
+
+* {
+    font-family: "Sora";
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    color: var(--Neutral-0);
+    font-size: var(--Lable-Font);
+}
+
+.container-tp {
+    padding: 32px 112px;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.header-container span {
+    font-size: 18px;
+}
+
+.main-content {
+    margin-top: 64px;
+    margin-bottom: 64px;
+}
+
+.personal-best {
+    color: var(--Neutral-400);
+}
+
+.stats-Row {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+.title {
+    color: var(--Neutral-400);
+    font-size: 20px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--Neutral-500);
+}
+
+.value {
+    font-weight: var(--Weight-700);
+    font-size: 24px;
+    margin-left: 5px;
+}
+
+.value-accuracy {
+    color: var(--Red-500);
+}
+
+.value-time {
+    color: var(--Yellow-400);
+}
+
+.stats-container {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+}
+
+.setting-container span {
+    margin-right: 5px;
+    color: var(--Neutral-400);
+}
+
+.setting-container button {
+    background-color: transparent;
+    padding: 4px 8px;
+    border: 1px solid white;
+    border-radius: var(--radius-8);
+}
+
+/* .setting-container button:active {
+    border-color: var(--Blue-400);
+    color: var(--Blue-400);
+} */
+
+.active-button {
+    border-color: var(--Blue-400) !important;
+    color: var(--Blue-400);
+}
+
+.text-container {
+    margin-top: 32px;
+    filter: blur(6px);
+}
+
+.text-container span {
+    font-size: 40px;
+    color: var(--Neutral-400);
+}
+
+.end-line {
+    margin-top: 64px;
+    display: none;;
+}
+
+.footer-container {
+    /*display: flex;*/
+    justify-content: center;
+    padding-top: 32px;
+    display: none;
+}
+
+.footer-container button {
+    padding: 10px 16px;
+    border-radius: var(--radius-12);
+    border: 1px solid var(--Neutral-800);
+    font-size: 20px;
+    font-weight: 600;
+    background-color: var(--Neutral-800);
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.footer-container button img {
+    margin-left: 10px;
+}
+
+.result-container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.result-container .completed-icon {
+    width: 64px;
+    height: 64px;
+    padding-top: 24;
+}
+
+.result-container .result-message-container {
+    width: 100%;
+}
+
+.result-container .result-message-container img {
+    width: 32px;
+    height: 32px;
+}
+
+.result-container .result-message-container div {
+    text-align: center;
+} 
+
+.text-content {
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.result-stats-row {
+    padding-top: 20px;
+    padding-bottom: 32px;
+    gap: 20px;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+.result-stats-row div {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 24px;
+    gap: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--Neutral-800);
+    width: 20%;
+}
+
+.footer-container .go-again {
+    color: var(--Neutral-900);
+    background-color: var(--Neutral-0);
+}
+
+.go-again img {
+    background-color: var(--Neutral-900);
+}
+
+.star-1 {
+    text-align: right;
+}
+
+.correct-text {
+    color: var(--Green-500) !important;
+}
+
+.wrong-text {
+    color: var(--Red-500) !important;
+    text-decoration-line: underline;
+    text-decoration-color: var(--Red-500);
+    text-underline-offset: 4px; 
+    text-decoration-thickness: 2px;
+}
+
+.start-btn-container{         /* enough vertical space */
+    display: flex;
+    justify-content: center;       /* center vertically */
+    align-items: center;           /* center horizontally */
+    height: 100%;
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cta{
+  display: flex;
+  flex-direction: column;        
+  align-items: center;
+  gap: 10px;                    
+  text-align: center;
+}
+
+.start-btn{
+    background: var(--Blue-400);
+    color: var(--Neutral-0);
+    border: 0;
+    padding: 16px 24px;
+    border-radius: var(--radius-12);
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.hint{
+  margin: 0;                     
+  color: rgba(255,255,255,.85);
+  font-size: 20px;
+}
+
+.textcontainer-btn {
+    position: relative;
+}
+
+.setting-container-mobile{
+    display: none;
+}
+
+
+@media (max-width: 1024px){  
+
+}
+
+
+@media (max-width: 480px){ 
+    .container {
+        padding: 16px 16px;
+    }
+
+    .header-container span{
+        font-size: 16px;
+    }
+
+    .stats-container {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .start-btn-container {
+        width: 100%;
+    }
+
+    .text-container span {
+        font-size: 32px;
+    }
+
+    .setting-container {
+        display: none;
+    }
+
+    .setting-container-mobile {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .dropdown-mobile {
+        width: 48%;
+    }
+
+    .dropdown-mobile .btn-group {
+        width: 100%;
+    }
+
+    .dropdown-mobile .btn-group button {
+        width: 100%;
+        background-color: var(--Neutral-500);
+        padding: 6px 10px;
+        border-radius: var(--radius-8);
+    }
+
+    .dropdown-menu {
+        width: 100%;
+        background: var(--Neutral-800);
+    }
+
+    .dropdown-menu hr {
+        margin-bottom: 5px;
+        margin-top: 0px;
+    }
+
+        /* Customize the label (the container) */
+    .radio-container {
+    display: block;
+    position: relative;
+    padding-left: 40px;
+    cursor: pointer;
+    font-size: 16px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    }
+
+    /* Hide the browser's default radio button */
+    .radio-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+    }
+
+    /* Create a custom radio button */
+    .checkmark {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    height: 16px;
+    width: 16px;
+    background-color: var(--Neutral-800);
+    border-radius: 50%;
+    border: 1px solid var(--Neutral-0);
+    margin-left: 10px;
+    }
+
+
+    /* When the radio button is checked, add a blue background */
+    .radio-container input:checked ~ .checkmark {
+    background-color: var(--Blue-400);
+    }
+
+    /* Create the indicator (the dot/circle - hidden when not checked) */
+    .checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    }
+
+    /* Show the indicator (dot/circle) when checked */
+    .radio-container input:checked ~ .checkmark:after {
+    display: block;
+    }
+
+    /* Style the indicator (dot/circle) */
+    .radio-container .checkmark:after {
+        top: 4.5px;
+        left: 4px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--Neutral-900);
+    }
+}
