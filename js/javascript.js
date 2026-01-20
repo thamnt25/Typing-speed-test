@@ -3,14 +3,18 @@ import {infor} from './infor.js';
 import {isCorrectTyping, generateTextByLevel, chooseResultScreen, changeOperation} from './typing-controller.js';
 import {startTimer} from './timer-service.js';
 import {subscribe} from './state.js';
-import {setResultView} from './result-view.js';
+export const textSpans = [];
 
 const URL = '../data.json';
 const textContainer = document.querySelector('.text-container');
 const accurencySpan = document.querySelector('.value-accuracy');
+const resultContainer = document.querySelector('.result-container');
+const mainContainer = document.querySelector('.main-container');
+const completedImg = document.querySelector('.completed-icon img');
+const wpmLive = document.querySelector('#wpm-live');
+const timeLive = document.querySelector('.value-time');
+
 const startBtn = document.querySelector('.start-btn');
-const keyArray = [",", ".", ";", ":", "'", "\"", " ", 'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p',
-    'z', 'x', 'c', 'v', 'b', 'n', 'm', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'Z', 'X', 'C', 'V', 'B', 'N', 'M'];
 
 window.addEventListener("load",  () => {
     if (!localStorage.getItem("data")) {
@@ -64,20 +68,30 @@ document.querySelectorAll(".mode button").forEach((btn) => {
 });
 
 function generateTextToTag(text) {
-    let content = '';
-    for (let i = 0; i < text.length; i ++) {
-        content += `<span id=txt${i}>${text[i]}</span>`;
+    textContainer.innerHTML = "";
+    textSpans.length = 0;
+
+    for (let i = 0; i < text.length; i++) {
+        const span = document.createElement("span");
+        span.textContent = text[i];
+        textContainer.appendChild(span);
+        textSpans.push(span);
     }
-    textContainer.innerHTML = content;
 }
 
-document.addEventListener('keyup', (event) => {
-     const key = event.key;
-      if (keyArray.includes(key)) {
-            isCorrectTyping(key);
-            updateAccuracyRate();
-            updateWPM();
-        }
+export function updateCharacter(index, isCorrect) {
+  const span = textSpans[index];
+  span.classList.add(isCorrect ? "correct-text" : "wrong-text");
+}
+
+document.addEventListener('keydown', (event) => {
+    const key = event.key;
+    if (key.length !== 1) return;
+    if (event.repeat) return;
+ 
+    isCorrectTyping(key);
+    updateAccuracyRate();
+    updateWPM();
 })
 
 function updateAccuracyRate () {
@@ -86,16 +100,24 @@ function updateAccuracyRate () {
 }
 
 function updateWPM() {
-    document.querySelector('#wpm').innerHTML = infor.wpm;
+    wpmLive.innerHTML = infor.wpm;
 }
 
 subscribe('finish', (value) => {
     if (value) {
         const screen = chooseResultScreen();
-        const content = setResultView(screen, infor);
-        document.querySelector('.main-content').innerHTML = content;
-        document.querySelector('.footer-container').style.display = 'flex';
+        resultContainer.style.display='flex';
+        mainContainer.style.display = 'none';
+        completedImg.src = screen.img;
+        document.querySelector('#result-title').innerHTML = screen.title;
+        document.querySelector('#result-message').innerHTML = screen.context;
+        document.querySelector('#wpm-result').innerHTML = infor.wpm;
+        document.querySelector('#accuracy-result').innerHTML = infor.accurency;
+        document.querySelector('#correct-chars').innerHTML = infor.correctWords;
+        document.querySelector('#typed-chars').innerHTML = infor.typedWords;
+        document.querySelector('.result-container .footer-container').style.display = 'flex';
         document.querySelector('#bestscore').innerHTML = infor.maxWPM;
+        //document.querySelector('#go-again').textContent = screen.btnText;
         }
 });
 
@@ -104,8 +126,7 @@ subscribe('timer', ({ minutes, seconds }) => {
 }) 
 
 function updateTimerView(minutes,seconds) {
-    console.log(minutes, seconds);
-    document.querySelector('.value-time').innerHTML = `${minutes}:${seconds.toString().padStart(2, "0")}`;
+    timeLive.innerHTML = `${minutes}:${seconds.toString().padStart(2, "0")}`;
 }
 
 startBtn.addEventListener('click', startTyping);
@@ -113,14 +134,13 @@ startBtn.addEventListener('click', startTyping);
 textContainer.addEventListener('click', startTyping);
 
 document.querySelector('#btn-restart').addEventListener('click', () => {
-    document.querySelectorAll('.wrong-text').forEach((span) => {
-       span.classList.remove('wrong-text');
-    });
+    restartTest();
+});
 
-    document.querySelectorAll('.correct-text').forEach((span) => {
-       span.classList.remove('correct-text');
-    });
-    updateResetView();
+document.querySelector('#go-again').addEventListener('click', () => {
+    resultContainer.style.display='none';
+    mainContainer.style.display = 'block';
+    restartTest();
 });
 
 function startTyping() {
@@ -143,4 +163,10 @@ function updateResetView() {
     changeOperation();
     updateWPM();
     updateAccuracyRate();
+}
+
+function restartTest() {
+    infor.text = generateTextByLevel(infor.level);
+    generateTextToTag(infor.text);
+    updateResetView();
 }

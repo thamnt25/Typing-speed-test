@@ -1,20 +1,22 @@
 import {infor} from './infor.js';
 import {firstTestScreen, highestScoreScreen, resultScreen} from './infor.js';
-import {resetTimer} from './timer-service.js'
+import {resetAndStartTimer} from './timer-service.js'
+import {state} from './state.js';
+import {updateCharacter, textSpans} from './javascript.js'
 
 export function isCorrectTyping(letter) {
-    let c = document.querySelector(`#txt${infor.index}`);
-    infor.typedWords = infor.typedWords + 1;
-    if (infor.text[infor.index] === letter) {
-        c.classList.add('correct-text');
-        infor.correctWords = infor.correctWords + 1;
-    }
-    else {
-        c.classList.add('wrong-text');
-    }
-    calculateAccuracy();
+    const c = textSpans[infor.index];
+    const expected = infor.text[infor.index];
+    const isCorrect = letter === expected;
+
+    infor.typedWords++;
+    if (isCorrect) {
+        infor.correctWords++;
+    } 
+    updateCharacter(infor.index, isCorrect);
+    calculateAccuracy(); 
     calculateWPM();
-    infor.index = infor.index + 1;
+    infor.index++;
 }
 
 export function generateTextByLevel(level) {
@@ -48,15 +50,16 @@ function resetValue () {
 
 export function changeOperation() {
     resetValue();
-    resetTimer();
+    resetAndStartTimer();
 }
 
 function calculateWPM() {
-    let wpm = (infor.typedWords)/ (infor.time * 5);
+    let wpm = (infor.typedWords)/ (infor.time/60 * 5);
     infor.wpm = wpm % 1 === 0 ? wpm : wpm.toFixed(2);
 }
 
 export function chooseResultScreen() {
+    state.finish = false;
     if (infor.status) {
         infor.status = false;
         infor.maxWPM = infor.wpm;

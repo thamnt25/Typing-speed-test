@@ -10,23 +10,27 @@ export const infor = {
     status: true, // true -> first time to try// false >=2 times
     isTime60: true,
     time: 1, // save typing time
+    active: false
     
 }
 
 export const firstTestScreen = {
     img: '../assets/images/icon-completed.svg',
     title: 'Baseline Established!',
-    context: 'You’ve set the bar. Now the real challenge begins—time to beat it.'
+    context: 'You’ve set the bar. Now the real challenge begins—time to beat it.',
+    btnText: 'Beat This Score'
 }
 
 export const highestScoreScreen = {
     img: '../assets/images/icon-completed.svg',
     title: 'High Score Smashed!',
-    context: 'You’re getting faster. That was incredible typing.'
+    context: 'You’re getting faster. That was incredible typing.',
+    btnText: 'Beat This Score'
 }
 
 export const resultScreen = {
     img: '../assets/images/icon-completed.svg',
     title: 'Test Complete!',
-    context: 'Solid run. Keep pushing to beat your high score.'
+    context: 'Solid run. Keep pushing to beat your high score.',
+    btnText: 'Go Again'
 }

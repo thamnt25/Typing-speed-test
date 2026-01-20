@@ -30,82 +30,83 @@
             <span id="bestscore">0 WPM</span>
           </div>
       </header>
-          <div class="main-content">
-        <section class="stats-container">
-          <div class="stats-Row">
-            <div>
-              <span class="title">WPM:</span>
-              <span id = "wpm" class="value">0</span>
-            </div>
-            <hr></hr>
-            <div>
-              <span class="title">Accuracy:</span>
-              <span class="value value-accuracy">100%</span>
-            </div>
-            <hr></hr>
-            <div>
-              <span class="title">Time</span>
-              <span class="value value-time">0:60</span>
-            </div>
-          </div>
-          <div class="setting-container stats-Row">
-            <div class="difficulty">
-              <span>Difficulty</span>
-              <button class="active-button"  value="easy">Easy</button>
-              <button value="medium">Medium</button>
-              <button value="hard">Hard</button>
-            </div>
-            <hr></hr>
-            <div class="mode">
-              <span>Mode</span>
-              <button class="active-button" value="time60">Time (60s)</button>
-              <button value="passage">Passage</button>
-            </div>
-          </div>
-          <div class="setting-container-mobile stats-Row">
-            <div class="dropdown-mobile">
-              <div class="btn-group">
-                <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  Difficulty
-                </button>
-                <div class="dropdown-menu">
-                  <label class="radio-container">Easy
-                    <input type="radio" checked="checked" name="easy" value="easy">
-                    <span class="checkmark"></span>
-                  </label>
-                  <hr>
-                  <label class="radio-container">Medium
-                    <input type="radio" name="medium" value="medium">
-                    <span class="checkmark"></span>
-                  </label>
-                  <hr>
-                  <label class="radio-container">Hard
-                    <input type="radio" name="hard" value="hard">
-                    <span class="checkmark"></span>
-                  </label>
+        <div class="main-content">
+          <div class="main-container">
+            <section class="stats-container">
+              <div class="stats-Row">
+                <div>
+                  <span class="title">WPM:</span>
+                  <span id="wpm-live" class="value">0</span>
+                </div>
+                <hr />
+                <div>
+                  <span class="title">Accuracy:</span>
+                  <span id="accuracy-live" class="value value-accuracy">100%</span>
+                </div>
+                 <hr />
+                <div>
+                  <span class="title">Time</span>
+                  <span class="value value-time">0:60</span>
                 </div>
               </div>
-            </div>
-            <div class="dropdown-mobile">
-              <div class="btn-group">
-                <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  Mode
-                </button>
-                <div class="dropdown-menu">
-                  <label class="radio-container">Time60
-                    <input type="radio" name="time60" value="time60">
-                    <span class="checkmark"></span>
-                  </label>
-                  <hr>
-                  <label class="radio-container">Passage
-                    <input type="radio" name="passage" value="passage">
-                    <span class="checkmark"></span>
-                  </label>
+              <div class="setting-container stats-Row">
+                <div class="difficulty">
+                  <span>Difficulty</span>
+                  <button class="active-button"  value="easy">Easy</button>
+                  <button value="medium">Medium</button>
+                  <button value="hard">Hard</button>
+                </div>
+                <hr></hr>
+                <div class="mode">
+                  <span>Mode</span>
+                  <button class="active-button" value="time60">Time (60s)</button>
+                  <button value="passage">Passage</button>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
+              <div class="setting-container-mobile stats-Row">
+                <div class="dropdown-mobile">
+                  <div class="btn-group">
+                    <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      Difficulty
+                    </button>
+                    <div class="dropdown-menu">
+                      <label class="radio-container">Easy
+                        <input type="radio" checked="checked" name="easy" value="easy">
+                        <span class="checkmark"></span>
+                      </label>
+                      <hr>
+                      <label class="radio-container">Medium
+                        <input type="radio" name="medium" value="medium">
+                        <span class="checkmark"></span>
+                      </label>
+                      <hr>
+                      <label class="radio-container">Hard
+                        <input type="radio" name="hard" value="hard">
+                        <span class="checkmark"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="dropdown-mobile">
+                  <div class="btn-group">
+                    <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      Mode
+                    </button>
+                    <div class="dropdown-menu">
+                      <label class="radio-container">Time60
+                        <input type="radio" name="time60" value="time60">
+                        <span class="checkmark"></span>
+                      </label>
+                      <hr>
+                      <label class="radio-container">Passage
+                        <input type="radio" name="passage" value="passage">
+                        <span class="checkmark"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
         <hr>
         <div class="textcontainer-btn">
           <div class="text-container">
@@ -124,6 +125,37 @@
           </button> 
         </div>
       </div>
+      <div class="result-container">
+        <div  class="completed-icon">
+          <img>
+        </div>
+        <div class="result-message-container">
+          <div class="text-content" id="result-title"></div>
+          <div class="title" id="result-message"></div>
+        </div>
+          <div class="result-stats-row">
+            <div>
+              <span class="title">WPM:</span>
+              <span id="wpm-result" class="value"></span>
+            </div>
+            <div>
+              <span class="title">Accuracy:</span>
+              <span id="accuracy-result" class="value value-accuracy"></span>
+            </div>
+            <div>
+              <span class="title">Characters</span>
+                <span class="value">
+                  <span id="correct-chars" class="value correct-text">0</span>/<span id="typed-chars" class="value" style="color: red;">0</span>
+            </span>
+            </div>
+          </div>
+        <div class="footer-container">
+          <button type="button" class="restart-btn" id='go-again'>
+            <img src="../assets/images/icon-restart.svg"></img> Go Again
+          </button> 
+        </div>
+      </div>
+    </div>
     </div>
   </main>
   <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>

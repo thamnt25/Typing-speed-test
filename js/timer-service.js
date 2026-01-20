@@ -11,7 +11,7 @@ let startTimer = function(start) {
     let minutes = 0;
     if (infor.isTime60) {
         seconds = 60 -  Math.floor((delta % (1000 * 60)) / 1000);
-        if (seconds === 50) {
+        if (seconds === 53) {
             stopTimer();
             state.finish = true;
         }
@@ -20,13 +20,16 @@ let startTimer = function(start) {
         seconds = Math.floor((delta % (1000 * 60)) / 1000);
         if (infor.typedWords === infor.text.length) {
             stopTimer();
-            infor.time = minutes;
             state.finish = true;
         }
     }
-    state.timer = {
-        minutes: minutes,
-        seconds: seconds
+    
+    if (!state.finish) {
+        state.timer = {
+            minutes: minutes,
+            seconds: seconds
+        }
+        infor.time = minutes * 60 + seconds;
     }
     }, 1000);
 }
@@ -38,8 +41,8 @@ function stopTimer() {
     }
 }
 
-function resetTimer() {
-     stopTimer();
+function resetAndStartTimer() {
+     startTimer(Date.now());
 }
 
-export {startTimer, resetTimer};
+export {startTimer, resetAndStartTimer};

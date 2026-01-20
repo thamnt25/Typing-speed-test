@@ -22,7 +22,7 @@ export function setResultView(screen, infor) {
             </div>
           </div>
         <div class="footer-container">
-          <button type="button" class="restart-btn">
+          <button type="button" class="restart-btn" id='go-again'>
             <img src="../assets/images/icon-restart.svg"></img> Go Again
           </button> 
         </div>

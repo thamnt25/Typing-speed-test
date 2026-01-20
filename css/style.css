@@ -101,11 +101,6 @@ hr {
     border-radius: var(--radius-8);
 }
 
-/* .setting-container button:active {
-    border-color: var(--Blue-400);
-    color: var(--Blue-400);
-} */
-
 .active-button {
     border-color: var(--Blue-400) !important;
     color: var(--Blue-400);
@@ -150,7 +145,8 @@ hr {
 }
 
 .result-container {
-    display: flex;
+    /* display: flex; */
+    display: none;
     align-items: center;
     flex-direction: column;
     gap: 32px;
@@ -181,8 +177,6 @@ hr {
 }
 
 .result-stats-row {
-    padding-top: 20px;
-    padding-bottom: 32px;
     gap: 20px;
     display: flex;
     width: 100%;
@@ -193,10 +187,9 @@ hr {
     display: flex;
     flex-direction: column;
     padding: 16px 24px;
-    gap: 12px;
     border-radius: 8px;
-    border: 1px solid var(--Neutral-800);
-    width: 20%;
+    border: 2px solid var(--Neutral-800);
+    width: 13%;
 }
 
 .footer-container .go-again {
