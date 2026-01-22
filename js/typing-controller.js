@@ -1,8 +1,27 @@
 import {infor} from './infor.js';
+import {fetchData} from './data-service.js';
 import {firstTestScreen, highestScoreScreen, resultScreen} from './infor.js';
+import {getPersonalBest, setPersonalBest, getUserStatus, setUserStatus, getTypingData, setTypingData} from './storage/userStorage.js'
 import {resetAndStartTimer} from './timer-service.js'
 import {state} from './state.js';
 import {updateCharacter, textSpans} from './javascript.js'
+
+const URL = '../data.json';
+
+export function fetchTypingData() {
+     if (!getTypingData().length) {
+            try {
+            fetchData(URL).then((response) => {
+                if (response) {
+                setTypingData(response);
+            }
+            });
+
+        } catch (err) {
+            console.error("Failed to fetch data:", err);
+        }
+    }
+}
 
 export function isCorrectTyping(letter) {
     const c = textSpans[infor.index];
@@ -20,12 +39,16 @@ export function isCorrectTyping(letter) {
 }
 
 export function generateTextByLevel(level) {
-    const data = JSON.parse(localStorage.getItem('data'));
+    const data = getTypingData();
     const lstTextByLevel =  data[level];
     let i = getRandomInt(0, 10)
     let item = lstTextByLevel[i];
     infor.text = item["text"];
     return infor.text;
+}
+
+export function getHighestScore() {
+    return getPersonalBest();
 }
 
 function getRandomInt(min, max) {
@@ -60,16 +83,26 @@ function calculateWPM() {
 
 export function chooseResultScreen() {
     state.finish = false;
+    let isMaxWpm = findingMaxWpm();
     if (infor.status) {
         infor.status = false;
-        infor.maxWPM = infor.wpm;
         return firstTestScreen;
     } else {
-        if (infor.wpm > infor.maxWPM) {
-            infor.maxWPM = infor.wpm;
+        if (isMaxWpm) {
             return highestScoreScreen;
         } else {
             return resultScreen;
         }
     }
+}
+
+
+function findingMaxWpm() {
+    const maxValue = getPersonalBest();
+    if (infor.wpm > maxValue) {
+        setPersonalBest(infor.wpm);
+        infor.maxWPM = infor.wpm;
+        return true;
+    } 
+    return false;
 }

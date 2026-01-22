@@ -1,11 +1,9 @@
-import {fetchData} from './data-service.js';
 import {infor} from './infor.js';
-import {isCorrectTyping, generateTextByLevel, chooseResultScreen, changeOperation} from './typing-controller.js';
+import {isCorrectTyping, generateTextByLevel, chooseResultScreen, changeOperation, fetchTypingData, getHighestScore} from './typing-controller.js';
 import {startTimer} from './timer-service.js';
 import {subscribe} from './state.js';
 export const textSpans = [];
 
-const URL = '../data.json';
 const textContainer = document.querySelector('.text-container');
 const accurencySpan = document.querySelector('.value-accuracy');
 const resultContainer = document.querySelector('.result-container');
@@ -13,26 +11,17 @@ const mainContainer = document.querySelector('.main-container');
 const completedImg = document.querySelector('.completed-icon img');
 const wpmLive = document.querySelector('#wpm-live');
 const timeLive = document.querySelector('.value-time');
+const bestScore =  document.querySelector('#bestscore');
 
 const startBtn = document.querySelector('.start-btn');
 
 window.addEventListener("load",  () => {
-    if (!localStorage.getItem("data")) {
-        try {
-        fetchData(URL).then((response) => {
-            if (response) {
-            localStorage.setItem("data", JSON.stringify(response));
-        }
-        });
-
-    } catch (err) {
-        console.error("Failed to fetch data:", err);
-    }
-    }
-    if (localStorage.getItem('data')) {
+    fetchTypingData();
+    if (infor.text === '' || infor.text === undefined) {
         infor.text = generateTextByLevel(infor.level);
         generateTextToTag(infor.text);
     }
+    bestScore.innerHTML= getHighestScore();
 });
 
 document.querySelectorAll(".difficulty button").forEach ((btn) => {
@@ -116,7 +105,7 @@ subscribe('finish', (value) => {
         document.querySelector('#correct-chars').innerHTML = infor.correctWords;
         document.querySelector('#typed-chars').innerHTML = infor.typedWords;
         document.querySelector('.result-container .footer-container').style.display = 'flex';
-        document.querySelector('#bestscore').innerHTML = infor.maxWPM;
+        bestScore.innerHTML = infor.maxWPM;
         //document.querySelector('#go-again').textContent = screen.btnText;
         }
 });
