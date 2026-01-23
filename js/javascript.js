@@ -1,5 +1,5 @@
 import {infor} from './infor.js';
-import {isCorrectTyping, generateTextByLevel, chooseResultScreen, changeOperation, fetchTypingData, getHighestScore} from './typing-controller.js';
+import {isCorrectTyping, generateTextByLevel, chooseResultScreen, changeOperation, fetchTypingData, getHighestScore, initializeUserVisit} from './typing-controller.js';
 import {startTimer} from './timer-service.js';
 import {subscribe} from './state.js';
 export const textSpans = [];
@@ -12,15 +12,13 @@ const completedImg = document.querySelector('.completed-icon img');
 const wpmLive = document.querySelector('#wpm-live');
 const timeLive = document.querySelector('.value-time');
 const bestScore =  document.querySelector('#bestscore');
-
 const startBtn = document.querySelector('.start-btn');
 
-window.addEventListener("load",  () => {
-    fetchTypingData();
-    if (infor.text === '' || infor.text === undefined) {
-        infor.text = generateTextByLevel(infor.level);
-        generateTextToTag(infor.text);
-    }
+window.addEventListener("DOMContentLoaded", async () => {
+    initializeUserVisit();
+    await fetchTypingData();
+    infor.text = generateTextByLevel(infor.level);
+    generateTextToTag(infor.text);
     bestScore.innerHTML= getHighestScore();
 });
 

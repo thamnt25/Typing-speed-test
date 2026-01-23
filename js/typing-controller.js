@@ -8,18 +8,16 @@ import {updateCharacter, textSpans} from './javascript.js'
 
 const URL = '../data.json';
 
-export function fetchTypingData() {
-     if (!getTypingData().length) {
-            try {
-            fetchData(URL).then((response) => {
-                if (response) {
-                setTypingData(response);
-            }
-            });
+export async function fetchTypingData() {
+    if (getTypingData().length) return;
 
-        } catch (err) {
-            console.error("Failed to fetch data:", err);
+    try {
+        const response = await fetchData(URL)
+        if (response) {
+            setTypingData(response);
         }
+    } catch (err) {
+        console.error("Failed to fetch data:", err);
     }
 }
 
@@ -41,7 +39,7 @@ export function isCorrectTyping(letter) {
 export function generateTextByLevel(level) {
     const data = getTypingData();
     const lstTextByLevel =  data[level];
-    let i = getRandomInt(0, 10)
+    let i = Math.floor((Math.random() * 10) + 0);
     let item = lstTextByLevel[i];
     infor.text = item["text"];
     return infor.text;
@@ -51,16 +49,22 @@ export function getHighestScore() {
     return getPersonalBest();
 }
 
-function getRandomInt(min, max) {
-  const minCeiled = Math.ceil(min);
-  const maxFloored = Math.floor(max);
-  return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
+export function initializeUserVisit() {
+    if (!getUserStatus()) {
+        setUserStatus(true);
+    }
+}
+
+export function initializeHighestScore() {
+    if (!getPersonalBest()) {
+        setPersonalBest(0);
+    }
 }
 
 function calculateAccuracy () {
     let accuracyRate = (infor.correctWords / (infor.typedWords)) * 100;
     infor.accurency = accuracyRate % 1 === 0 ? accuracyRate : accuracyRate.toFixed(2);
-}
+}      
 
 function resetValue () {
     infor.correctWords = 0;
@@ -84,8 +88,8 @@ function calculateWPM() {
 export function chooseResultScreen() {
     state.finish = false;
     let isMaxWpm = findingMaxWpm();
-    if (infor.status) {
-        infor.status = false;
+    if (getUserStatus() === 'true') {
+        setUserStatus(false);
         return firstTestScreen;
     } else {
         if (isMaxWpm) {
@@ -96,10 +100,9 @@ export function chooseResultScreen() {
     }
 }
 
-
 function findingMaxWpm() {
-    const maxValue = getPersonalBest();
-    if (infor.wpm > maxValue) {
+    infor.maxWPM = getPersonalBest();
+    if (infor.wpm > infor.maxWPM) {
         setPersonalBest(infor.wpm);
         infor.maxWPM = infor.wpm;
         return true;

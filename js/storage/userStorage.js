@@ -21,7 +21,7 @@ export function getUserStatus() {
 }
 
 export function setUserStatus(status) {
-    localStorage.setItem(STORAGE_KEY, status);
+    localStorage.setItem(USER_STATUS, status);
 }
 
 export function getTypingData() {
