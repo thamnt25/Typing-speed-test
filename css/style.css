@@ -40,8 +40,18 @@ body {
     flex-wrap: wrap;
 }
 
+h5 {
+    color: black;
+    font-weight: 700;
+}
+
 .header-container span {
     font-size: 18px;
+    vertical-align: middle;
+}
+
+.header-container button {
+    margin-left: 10px;
 }
 
 .main-content {
@@ -94,7 +104,7 @@ hr {
     color: var(--Neutral-400);
 }
 
-.setting-container button {
+button {
     background-color: transparent;
     padding: 4px 8px;
     border: 1px solid white;
@@ -263,11 +273,17 @@ hr {
 
 
 @media (max-width: 1024px){  
+    .container-tp {
+        padding: 1rem;
+    }
 
+    .main-content {
+        margin-top: 2.5rem;
+    }
 }
 
 
-@media (max-width: 480px){ 
+@media (max-width: 540px){ 
     .container {
         padding: 16px 16px;
     }
@@ -278,7 +294,15 @@ hr {
 
     .stats-container {
         flex-direction: column;
-        gap: 16px;
+        gap: 16px !important;
+    }
+
+    .title {
+        font-size: 16px;
+    }
+
+    .text-content {
+    font-size: 24px;
     }
 
     .start-btn-container {
@@ -293,9 +317,13 @@ hr {
         display: none;
     }
 
+    .result-stats-row div {
+        width: 100% !important;
+    }
+
     .setting-container-mobile {
         display: flex;
-        flex-wrap: wrap;
+        /* flex-wrap: wrap; */
         gap: 10px;
     }
 
