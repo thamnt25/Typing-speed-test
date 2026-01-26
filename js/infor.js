@@ -10,7 +10,7 @@ export const infor = {
   status: true, // true -> first time to try// false >=2 times
   isTime60: true,
   time: 1, // save typing time
-  active: false,
+  active: false, // start typing or not
 };
 
 export const firstTestScreen = {

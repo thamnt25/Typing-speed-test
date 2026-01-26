@@ -37,18 +37,22 @@ document.querySelectorAll(".difficulty button").forEach((btn) => {
       activebtn.classList.remove("active-button");
     }
     btn.classList.add("active-button");
-    if (btn.value === "easy") {
-      infor.level = "easy";
-    } else if (btn.value === "medium") {
-      infor.level = "medium";
-    } else {
-      infor.level = "hard";
-    }
-    infor.text = generateTextByLevel(infor.level);
-    generateTextToTag(infor.text);
-    updateResetView();
+    changeDifficulty(btn.value);
   });
 });
+
+function changeDifficulty(difficulty) {
+  if (difficulty === "Easy") {
+    infor.level = "easy";
+  } else if (difficulty === "Medium") {
+    infor.level = "medium";
+  } else {
+    infor.level = "hard";
+  }
+  infor.text = generateTextByLevel(infor.level);
+  generateTextToTag(infor.text);
+  updateResetView();
+}
 
 document.querySelectorAll(".mode button").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -57,10 +61,14 @@ document.querySelectorAll(".mode button").forEach((btn) => {
       activebtn.classList.remove("active-button");
     }
     btn.classList.add("active-button");
-    btn.value === "time60" ? (infor.isTime60 = true) : (infor.isTime60 = false);
-    updateResetView();
+    changeMode(btn.value);
   });
 });
+
+function changeMode(mode) {
+  mode === "Timed (60s)" ? (infor.isTime60 = true) : (infor.isTime60 = false);
+  updateResetView();
+}
 
 function generateTextToTag(text) {
   textContainer.innerHTML = "";
@@ -140,6 +148,7 @@ document.querySelector("#go-again").addEventListener("click", () => {
 });
 
 function startTyping() {
+  infor.active = true;
   hideStartBtn();
   displayTypingContainer();
   startTimer(Date.now());
@@ -166,3 +175,33 @@ function restartTest() {
   generateTextToTag(infor.text);
   updateResetView();
 }
+
+const difficultydropdown = document.querySelector("#difficulty-dropdown");
+const difficultybutton = difficultydropdown.querySelector("button");
+const difficultyradios = difficultydropdown.querySelectorAll(
+  "input[type='radio']",
+);
+
+difficultyradios.forEach((radio) => {
+  radio.addEventListener("change", () => {
+    difficultybutton.textContent = radio.value;
+    changeDifficulty(radio.value);
+    // close dropdown
+    const instance = bootstrap.Dropdown.getInstance(difficultybutton);
+    instance.hide();
+  });
+});
+
+const modedropdown = document.querySelector("#mode-dropdown");
+const button = modedropdown.querySelector("button");
+const radios = modedropdown.querySelectorAll("input[type='radio']");
+
+radios.forEach((radio) => {
+  radio.addEventListener("change", () => {
+    button.textContent = radio.value;
+    changeMode(radio.value);
+    // close dropdown
+    const instance = bootstrap.Dropdown.getInstance(button);
+    instance.hide();
+  });
+});

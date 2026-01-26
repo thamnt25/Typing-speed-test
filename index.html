@@ -89,58 +89,72 @@
               <div class="setting-container stats-Row">
                 <div class="difficulty">
                   <span>Difficulty</span>
-                  <button class="active-button"  value="easy">Easy</button>
-                  <button value="medium">Medium</button>
-                  <button value="hard">Hard</button>
+                  <button class="active-button"  value="Easy">Easy</button>
+                  <button value="Medium">Medium</button>
+                  <button value="Hard">Hard</button>
                 </div>
                 <hr></hr>
                 <div class="mode">
                   <span>Mode</span>
-                  <button class="active-button" value="time60">Time (60s)</button>
-                  <button value="passage">Passage</button>
+                  <button class="active-button" value="Timed (60s)">Timed (60s)</button>
+                  <button value="Passage">Passage</button>
                 </div>
               </div>
               <div class="setting-container-mobile stats-Row">
-                <div class="dropdown-mobile dropdown">
-                  <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" id="dropdownMenuButton">
-                    Difficulty
+                <div class="dropdown settings-dropdown" id="difficulty-dropdown">
+                  <button
+                    class="btn dropdown-toggle settings-btn"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    Easy
                   </button>
-                  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                    <label class="radio-container">Easy
-                      <input type="radio" checked="checked" name="easy" value="easy">
-                      <span class="checkmark"></span>
-                    </label>
-                    <hr></hr>
-                    <label class="radio-container">Medium
-                      <input type="radio" name="medium" value="medium">
-                      <span class="checkmark"></span>
-                    </label>
-                    <hr></hr>
-                    <label class="radio-container">Hard
-                      <input type="radio" name="hard" value="hard">
-                      <span class="checkmark"></span>
-                    </label>
-                  </div>
-                  <!-- <div class="btn-group">
-                  </div> -->
+
+                  <ul class="dropdown-menu settings-menu">
+                    <li>
+                      <label class="dropdown-item">
+                        <input type="radio" name="difficulty" value="Easy" checked>
+                        Easy
+                      </label>
+                    </li>
+                    <li>
+                      <label class="dropdown-item">
+                        <input type="radio" name="difficulty" value="Medium">
+                        Medium
+                      </label>
+                    </li>
+                    <li>
+                      <label class="dropdown-item">
+                        <input type="radio" name="difficulty" value="Hard">
+                        Hard
+                      </label>
+                    </li>
+                  </ul>
                 </div>
-                <div class="dropdown-mobile">
-                  <div class="btn-group">
-                    <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                      Mode
-                    </button>
-                    <div class="dropdown-menu">
-                      <label class="radio-container">Time60
-                        <input type="radio" name="time60" value="time60">
-                        <span class="checkmark"></span>
+
+                <div class="dropdown settings-dropdown" id="mode-dropdown">
+                  <button
+                    class="btn dropdown-toggle settings-btn"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    Timed (60s)
+                  </button>
+
+                  <ul class="dropdown-menu settings-menu">
+                    <li>
+                      <label class="dropdown-item">
+                        <input type="radio" name="mode" value="Timed (60s)" checked>
+                        Timed (60s)
                       </label>
-                      <hr>
-                      <label class="radio-container">Passage
-                        <input type="radio" name="passage" value="passage">
-                        <span class="checkmark"></span>
+                    </li>
+                    <li>
+                      <label class="dropdown-item">
+                        <input type="radio" name="mode" value="Passage">
+                        Passage
                       </label>
-                    </div>
-                  </div>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </section>
