@@ -71,8 +71,9 @@ export function initializeHighestScore() {
 
 function calculateAccuracy() {
   let accuracyRate = (infor.correctWords / infor.typedWords) * 100;
-  infor.accuracy =
-    accuracyRate % 1 === 0 ? accuracyRate : accuracyRate.toFixed(2);
+  //infor.accuracy =
+    //accuracyRate % 1 === 0 ? accuracyRate : accuracyRate.toFixed(2);
+    infor.accuracyRate = accuracyRate.toFixed(2);
 }
 
 function resetValue() {
@@ -80,8 +81,8 @@ function resetValue() {
   infor.index = 0;
   infor.typedWords = 0;
   infor.correctWords = 0;
-  infor.accuracy = 100;
-  infor.wpm = 0;
+  infor.accuracy = '100.00';
+  infor.wpm = '0.00';
 }
 
 export function changeOperation() {
@@ -91,7 +92,8 @@ export function changeOperation() {
 
 function calculateWPM() {
   let wpm = infor.typedWords / ((infor.time / 60) * 5);
-  infor.wpm = wpm % 1 === 0 ? wpm : wpm.toFixed(2);
+  //infor.wpm = wpm % 1 === 0 ? wpm : wpm.toFixed(2);
+  infor.wpm = wpm.toFixed(2);
 }
 
 export function chooseResultScreen() {

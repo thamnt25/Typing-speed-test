@@ -3,9 +3,9 @@ export const infor = {
   index: 0,
   correctWords: 0,
   typedWords: 0,
-  wpm: 0,
+  wpm: 0.00,
   level: "easy",
-  accuracy: 100,
+  accuracy: 100.00,
   maxWPM: 0,
   status: true, // true -> first time to try// false >=2 times
   isTime60: true,

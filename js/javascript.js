@@ -70,6 +70,8 @@ function changeMode(mode) {
   updateResetView();
 }
 
+//DocumentFragment
+
 function generateTextToTag(text) {
   textContainer.innerHTML = "";
   textSpans.length = 0;

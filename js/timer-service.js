@@ -12,7 +12,7 @@ let startTimer = function (start) {
       let minutes = 0;
       if (infor.isTime60) {
         seconds = 60 - Math.floor((delta % (1000 * 60)) / 1000);
-        if (seconds === 53) {
+        if (seconds === 0) {
           stopTimer();
           state.finish = true;
         }
